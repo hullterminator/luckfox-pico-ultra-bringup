@@ -88,9 +88,14 @@ luckfox-pico-ultra-bringup/
 │   ├── luckfox-ota.service                   # systemd oneshot unit
 │   ├── luckfox-ota.timer                     # Periodic check (boot + every 6h)
 │   └── luckfox-ota.env.example               # Config template (/etc/luckfox-ota.env)
-└── omnirush/
-    ├── OMNIRUSH_HANDOFF.md                   # Complete build-machine handoff
-    └── BRIDGE_SPEC.md                        # Structured status/inbox bridge spec
+├── omnirush/
+│   ├── OMNIRUSH_HANDOFF.md                   # Complete build-machine handoff
+│   └── BRIDGE_SPEC.md                        # Structured status/inbox bridge spec
+└── resources/
+    ├── README.md                             # Index of collected reference files
+    ├── pdfs/                                 # Schematic, RV1106 datasheet V2.2, SC3336 PDF
+    ├── screenshots/                          # RGB HSYNC contention photo & Saleae MCP config
+    └── firmware/rtl8723d_fw.bin              # RTL8723D Bluetooth firmware (55 KB)
 ```
 
 ---
