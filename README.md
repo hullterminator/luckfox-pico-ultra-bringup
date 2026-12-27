@@ -37,7 +37,7 @@ flowchart LR
         PWR["5V on P1.2/P1.4 or PoE"] --> ULTRA["Luckfox Pico Ultra<br/>(RV1106G3 · eMMC)"]
     end
 
-    ULTRA -->|"RGB666 (VCCIO6)"| LCD["4\" IPS Touch LCD<br/>LF40-720720-ARK / LF40-480480-ARK"]
+    ULTRA -->|"RGB666 (VCCIO6)"| LCD["4-inch IPS Touch LCD<br/>LF40-720720-ARK / LF40-480480-ARK"]
     ULTRA -->|"I2C3M2 (0x14) + GPIO0_A3/A4"| TP["Goodix GT911 Touch"]
     ULTRA -->|"2-lane MIPI CSI + I2C4_M2 (0x30)"| CAM["SC3336 3MP Camera (B)"]
     ULTRA -->|"eth0 (100 Mbps)"| NET["SSH Debug + GitHub Releases OTA"]
