@@ -53,11 +53,11 @@ flowchart LR
 
 | Peripheral | Interface / Pins | Status | Notes |
 |---|---|---|---|
-| **`LF40-720720-ARK`** (720×720) | RGB666 (`GPIO1_C0..D3`, `GPIO2_A0..B1`) | Supported (Ubuntu & Buildroot) | `30 MHz`, requires extra 10 MB CMA (`0xA00000`). Check wiki resistor note and remove if soldered. |
-| **`LF40-480480-ARK`** (480×480) | RGB666 (`GPIO1_C0..D3`, `GPIO2_A0..B1`) | Supported (Ubuntu & Buildroot) | `16.5 MHz`. No resistor removal needed. Short-press **BOOT** on stock images to toggle resolution. |
-| **Goodix `GT911` Touch** | `I2C3M2` (`GPIO3_D1/D2`, `0x14`), IRQ `GPIO0_A3`, RST `GPIO0_A4` | Supported | Disabled by default — enable via `luckfox-config` → `Compatible Devices` → `TouchScreen` (`0x14`). |
-| **`SC3336 3MP Camera (B)`** | 2-lane MIPI CSI (`csi2_dphy0`), `I2C4_M2` (`GPIO3_C7/D0`, `0x30`), RST `GPIO3_C5` | Buildroot official | Ribbon metal contacts face the RV1106 chip. Official `rkipc`/`rkaiq` stack targets Buildroot. |
-| **RTL8723DU Wi-Fi + BT** | USB-A (`J2`), `0bda:d723` | Out-of-tree driver | Needs `8723du.ko`, `bluetooth.ko`, `btrtl.ko`, `btusb.ko` + `rtl8723d_fw.bin`. |
+| **`LF40-720720-ARK`** (720×720) | RGB666 (`GPIO1_C0..D3`, `GPIO2_A0..B1`) | Supported ([Ubuntu & Buildroot](https://github.com/LuckfoxTECH/luckfox_pico_lvgl_example)) | `30 MHz`, requires extra 10 MB CMA (`0xA00000`). Check the [RGB Screen wiki resistor note](https://wiki.luckfox.com/Luckfox-Pico-Ultra/RGB-Screen/) and remove if soldered. |
+| **`LF40-480480-ARK`** (480×480) | RGB666 (`GPIO1_C0..D3`, `GPIO2_A0..B1`) | Supported ([Ubuntu & Buildroot](https://github.com/LuckfoxTECH/luckfox_pico_lvgl_example)) | `16.5 MHz`. No resistor removal needed. Short-press **BOOT** on stock images to toggle resolution ([RGB Screen wiki](https://wiki.luckfox.com/Luckfox-Pico-Ultra/RGB-Screen/)). |
+| **Goodix `GT911` Touch** | `I2C3M2` (`GPIO3_D1/D2`, `0x14`), IRQ `GPIO0_A3`, RST `GPIO0_A4` | Supported | Disabled by default — enable via [`luckfox-config`](https://wiki.luckfox.com/Luckfox-Pico-RV1106/Peripherals/Luckfox-config/) → `Compatible Devices` → `TouchScreen` (`0x14`). |
+| **`SC3336 3MP Camera (B)`** | 2-lane MIPI CSI (`csi2_dphy0`), `I2C4_M2` (`GPIO3_C7/D0`, `0x30`), RST `GPIO3_C5` | Buildroot official | Ribbon metal contacts face the RV1106 chip ([CSI Camera wiki](https://wiki.luckfox.com/Luckfox-Pico-Ultra/CSI-Camera/), [SC3336 wiki](https://wiki.luckfox.com/SC3336-3MP-Camera/), [Waveshare wiki](https://www.waveshare.com/wiki/SC3336_3MP_Camera_(B)), [interface PDF](https://wiki.luckfox.com/assets/files/SC3336-3MP-Camera-B-c02809bc24b8ac9e6b7a4c0b935c9d9e.pdf)). |
+| **RTL8723DU Wi-Fi + BT** | USB-A (`J2`), `0bda:d723` | Out-of-tree driver | Needs [`8723du.ko`](https://github.com/lwfinger/rtl8723du), `bluetooth.ko`, `btrtl.ko`, `btusb.ko` + [`rtl8723d_fw.bin`](https://gitlab.com/kernel-firmware/linux-firmware/-/blob/main/rtl_bt/rtl8723d_fw.bin). |
 | **USB-UART Debug Console** | USB-A Hub → `/dev/ttyDEBUG` (`115200 8N1`) | Zero conflicts | Needs `usbserial.ko` + `cp210x.ko` (optional `ftdi_sio.ko`, `ch341.ko`). |
 | **Ethernet (`eth0`)** | Onboard RJ45 (100 Mbps) | Active | Primary SSH debug + GitHub Releases OTA channel. |
 | **Analog Inputs (2×)** | `GPIO4_C0` (`SARADC_IN0`), `GPIO4_C1` (`SARADC_IN1`) | Free | **1.8V max**, no hardware UART mux. |
@@ -133,7 +133,10 @@ Updates verify **`SHA256SUMS`** before unpacking, flip `/opt/luckfox-app/current
 ---
 
 ## Verification Sources
-- Official Luckfox Pico Ultra schematic (`Luckfox-Pico-Ultra-W.pdf`, also linked by Waveshare)
-- Rockchip `RV1106` Datasheet V2.2 (`GPIO` mux & voltage bank table)
-- Official `LuckfoxTECH/luckfox-pico` SDK (`rv1106-luckfox-pico-ultra-ipc.dtsi`, kernel `5.10.160`)
-- Live hardware verification on this unit (`VCCIO1` failure confirmed via `/dev/mem` & Saleae Logic 2)
+- **Schematic:** [Luckfox Pico Ultra W Schematic (`Luckfox-Pico-Ultra-W.pdf`)](https://github.com/LuckfoxTECH/Luckfox-Pico-docs/raw/main/Hardware/Schematic/Luckfox-Pico-Ultra-W.pdf) (also linked by Waveshare)
+- **SoC Datasheet:** [Rockchip RV1106 Datasheet V2.2](https://github.com/LuckfoxTECH/Luckfox-Pico-docs/raw/main/Docs/datasheets/Rockchip_RV1106_Datasheet_V2.2-20260602.pdf) (`GPIO` mux & voltage bank table)
+- **Official SDK & DTSI:** [`LuckfoxTECH/luckfox-pico`](https://github.com/LuckfoxTECH/luckfox-pico) · [`rv1106-luckfox-pico-ultra-ipc.dtsi`](https://github.com/LuckfoxTECH/luckfox-pico/blob/main/sysdrv/source/kernel/arch/arm/boot/dts/rv1106-luckfox-pico-ultra-ipc.dtsi) (kernel `5.10.160`)
+- **Displays & Touch:** [Luckfox Pico Ultra RGB Screen Wiki](https://wiki.luckfox.com/Luckfox-Pico-Ultra/RGB-Screen/) · [`luckfox_pico_lvgl_example`](https://github.com/LuckfoxTECH/luckfox_pico_lvgl_example) · [`luckfox-config` Wiki](https://wiki.luckfox.com/Luckfox-Pico-RV1106/Peripherals/Luckfox-config/)
+- **Camera:** [Luckfox Ultra CSI Camera Wiki](https://wiki.luckfox.com/Luckfox-Pico-Ultra/CSI-Camera/) · [SC3336 3MP Camera (B) Wiki](https://wiki.luckfox.com/SC3336-3MP-Camera/) · [Waveshare SC3336 Wiki](https://www.waveshare.com/wiki/SC3336_3MP_Camera_(B)) · [`luckfox_pico_rkmpi_example`](https://github.com/LuckfoxTECH/luckfox_pico_rkmpi_example)
+- **System Images & Downloads:** [Official Luckfox Downloads](https://wiki.luckfox.com/Luckfox-Pico-RV1106/Downloads/) · [Google Drive Images Folder](https://drive.google.com/drive/folders/1u_NjMInOKLcOb9zYSmoMiDgt_rQ0EnKV?usp=drive_link)
+- **Live Hardware Verification:** `VCCIO1` failure confirmed on this unit via `/dev/mem` & Saleae Logic 2
